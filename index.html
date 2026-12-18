@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The War Room — Real-Time Strategy Commanded at Any Altitude</title>
+    <meta
+      name="description"
+      content="Speak orders, write standing doctrine, rely on AI officers with temperament, or drop into the battle in first person on the Doom engine. Coming soon."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The War Room — Coming Soon" />
+    <meta
+      property="og:description"
+      content="A real-time strategy game commanded by voice, standing doctrine, AI officers with character, or in first person on a Doom-engine battlefield."
+    />
+    <meta property="og:image" content="assets/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The War Room — Coming Soon" />
+    <meta
+      name="twitter:description"
+      content="Speak plain orders, write standing doctrine, command officers with temperament, or fight your battles in first person."
+    />
+    <meta name="twitter:image" content="assets/og-cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top" aria-label="The War Room">
+          <img src="assets/favicon.svg" alt="" />
+          <span>The War Room</span>
+        </a>
+        <nav class="topnav" aria-label="Sections">
+          <a href="#command">Command</a>
+          <a href="#officers">Chain of Command</a>
+          <a href="#battlefield">First-Person Field</a>
+          <a href="#world">Maps &amp; History</a>
+        </nav>
+        <div class="top-badges">
+          <!-- Ready to become an <a> link once Vili's site launches -->
+          <span class="badge badge-vili">A Vili App</span>
+          <span class="badge badge-soon">Coming Soon</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero & Live Screenshot Theater -->
+      <section class="hero">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-backdrop-map"></div>
+        </div>
+
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-pills">
+              <span class="badge badge-soon">Coming Soon</span>
+              <!-- Ready to link to Vili when Vili's website goes live -->
+              <span class="badge badge-vili">A Vili App</span>
+            </div>
+            <h1>The War Room</h1>
+            <p class="hero-tagline">
+              A real-time strategy game where judgment beats speed—commanded by voice, standing doctrine, AI officers, or sword in hand.
+            </p>
+            <p class="hero-lead">
+              Gather six regional resources, hold bridges and mountain passes under real fog of war, automate your camp with plain-English standing orders, talk through plans with officers who carry a temperament of their own, and step onto the field in first person when a battle hangs in the balance.
+            </p>
+            <div class="hero-status-bar" aria-label="Highlights">
+              <span><strong>15–30 min</strong> matches</span>
+              <span class="status-dot">·</span>
+              <span><strong>Solo, Co-op &amp; PvP</strong></span>
+              <span class="status-dot">·</span>
+              <span><strong>Bit-for-bit</strong> deterministic replays</span>
+              <span class="status-dot">·</span>
+              <span><strong>UZDoom</strong> first-person battles</span>
+            </div>
+          </div>
+
+          <div class="showcase-wrap">
+            <div class="showcase-tabs" role="tablist" aria-label="Gameplay screenshots">
+              <button class="showcase-tab" type="button" role="tab" aria-selected="true">
+                Campaign &amp; Fog
+              </button>
+              <button class="showcase-tab" type="button" role="tab" aria-selected="false">
+                Bridge Battle
+              </button>
+              <button class="showcase-tab" type="button" role="tab" aria-selected="false">
+                First-Person Field
+              </button>
+              <button class="showcase-tab" type="button" role="tab" aria-selected="false">
+                Playbook Doctrine
+              </button>
+              <button class="showcase-tab" type="button" role="tab" aria-selected="false">
+                Standing Rules
+              </button>
+              <button class="showcase-tab" type="button" role="tab" aria-selected="false">
+                Maps &amp; Setup
+              </button>
+            </div>
+
+            <div class="showcase-frame">
+              <div
+                class="showcase-stage"
+                id="showcase-stage"
+                title="Click to inspect full resolution"
+              >
+                <img
+                  id="showcase-img"
+                  src="assets/shots/campaign-shore.webp"
+                  alt="Campaign Map & Fog of War — The Shore"
+                  width="1920"
+                  height="1200"
+                />
+                <span class="zoom-hint">Click to enlarge</span>
+              </div>
+              <div class="showcase-caption-bar">
+                <div class="showcase-caption-text">
+                  <strong id="showcase-title">Campaign Map &amp; Fog of War — The Shore</strong>
+                  <span id="showcase-caption">
+                    Seventeen coastal regions connected by rivers, bridges, fords, and mountain passes. Select regiments to queue multi-leg marches and standing rules while fog hides what your scouts no longer see.
+                  </span>
+                </div>
+                <div class="showcase-arrows">
+                  <button class="icon-btn" type="button" id="prev-shot" aria-label="Previous screenshot">
+                    ← Prev
+                  </button>
+                  <button class="icon-btn" type="button" id="next-shot" aria-label="Next screenshot">
+                    Next →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- One World, Commanded at Any Altitude -->
+      <section class="section" id="command">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">One World · Any Altitude</span>
+            <h2>AI writes judgment and character. Deterministic code runs the war.</h2>
+            <p>
+              The world intentionally holds more than one pair of hands can micromanage by clicking faster. Every gesture, spoken line, standing rule, and officer proposal compiles into the same transparent order cards—checked and executed tick by tick by plain code.
+            </p>
+          </div>
+
+          <div class="altitude-grid">
+            <article class="card">
+              <div class="card-kicker">
+                <span>Altitude I</span>
+                <span>Mouse &amp; Keys</span>
+              </div>
+              <h3>Direct Tactical Control</h3>
+              <p>
+                Classic RTS habits where you want them: box-select regiments, set control groups, right-click multi-road marches in formation, screen archers behind heavy foot, or call focus fire.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">
+                <span>Altitude II</span>
+                <span>Local Voice</span>
+              </div>
+              <h3>Speak Plain Orders</h3>
+              <p>
+                Hold Space and speak naturally: <em>"Roughrider, march to Shingle Ford, then march to Harbour."</em> A compact offline speech model parses plain orders right in your browser at zero AI cost.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">
+                <span>Altitude III</span>
+                <span>Standing Doctrine</span>
+              </div>
+              <h3>Cards &amp; Playbooks</h3>
+              <p>
+                Write conditional rules and reusable <code>.wrp</code> playbooks ahead of battle. Your barracks levy troops when food allows, scouts report crossings, and battered wings retreat automatically.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">
+                <span>Altitude IV</span>
+                <span>AI Leaders</span>
+              </div>
+              <h3>Officers Who Push Back</h3>
+              <p>
+                Woken only on real news—enemy contact, heavy losses, or questions needing judgment—AI officers deliberate, propose changes to doctrine, and answer in one crisp radio line.
+              </p>
+            </article>
+          </div>
+
+          <div class="doctrine-split">
+            <div class="command-ledger">
+              <div>
+                <h3>Only judgment calls a model</h3>
+                <p>
+                  Routine commands execute immediately in deterministic code. AI steps in only when words require interpretation, tactical deliberation, or pushback against an officer's temperament.
+                </p>
+                <div class="ledger-rows">
+                  <div class="ledger-row">
+                    <div>
+                      <span class="ledger-say">"Roughrider, march to Cinder, then Harbour."</span>
+                      <span class="ledger-do">Local speech model &amp; route planner queue both legs on the card</span>
+                    </div>
+                    <span class="chip chip-code">Plain Code</span>
+                  </div>
+                  <div class="ledger-row">
+                    <div>
+                      <span class="ledger-say">Right-click Lyme Bridge · press E to screen archers</span>
+                      <span class="ledger-do">Formation and protection update on the very next tenth-of-a-second tick</span>
+                    </div>
+                    <span class="chip chip-code">Plain Code</span>
+                  </div>
+                  <div class="ledger-row">
+                    <div>
+                      <span class="ledger-say">"How long can we hold the bridge against their riders?"</span>
+                      <span class="ledger-do">Officer weighs their sight and temperament, proposes a fallback rule</span>
+                    </div>
+                    <span class="chip chip-ai">AI Judgment</span>
+                  </div>
+                  <div class="ledger-row">
+                    <div>
+                      <span class="ledger-say">"Hold a war council—everyone report."</span>
+                      <span class="ledger-do">Leaders answer in turn, each hearing those before; one word adopts the plan</span>
+                    </div>
+                    <span class="chip chip-ai">AI Judgment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>Playbook Doctrine</span>
+                <strong>frontier-doctrine.wrp</strong>
+              </div>
+              <pre><code><span class="code-comment"># Gather what waiting orders lack first, then food &amp; wood</span>
+<span class="code-kw">priority</span> needed food wood gold iron stone horses
+
+<span class="code-kw">composite</span> shield_advance(<span class="code-var">$PLACE</span>) <span class="code-kw">for</span> footman
+  march self to <span class="code-var">$PLACE</span>
+  <span class="code-kw">when</span> contact <span class="code-kw">on</span> self <span class="code-kw">once</span> enemies &gt;= 1: report self
+  <span class="code-kw">when</span> battered <span class="code-kw">on</span> self <span class="code-kw">once</span> health &lt; 30: retreat self
+<span class="code-kw">end</span>
+
+<span class="code-kw">composite</span> garrison_levy() <span class="code-kw">for</span> barracks
+  <span class="code-kw">when</span> levy <span class="code-kw">on</span> self <span class="code-kw">each end</span> all(idle, treasury food &gt;= 80):
+    train footman at self
+<span class="code-kw">end</span></code></pre>
+              <p class="code-note">
+                Every order written by hand, voice, or an AI officer is validated by the world's ruleset first—unknown places or impossible builds are refused with a clear English reason.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chain of Command & Character Roster -->
+      <section class="section section-alt" id="officers">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">The Chain of Command</span>
+            <h2>Commanders, captains, and temperaments you can hear</h2>
+            <p>
+              Every side rides to war under a mounted Commander—if they fall on the field, your army fights on strictly by the standing orders you left behind. Alongside them stand distinct officer archetypes whose boldness, steadiness, and initiative are read directly by the simulation.
+            </p>
+          </div>
+
+          <div class="roster-grid">
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/commander-marshal.webp"
+                  alt="The Marshal"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>The Marshal</h3>
+                  <span class="officer-role">Field Commander · Mounted</span>
+                  <p class="officer-quote">"Hold the line—every banner on me."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Raises the strike of every friendly regiment and tower in their battle and speeds work where they stand. Losing your commander silences new orders for good.
+                </p>
+                <div class="traits">
+                  <div>Command<span class="trait-bar"><i style="width: 90%"></i></span></div>
+                  <div>Presence<span class="trait-bar"><i style="width: 85%"></i></span></div>
+                  <div>Rally<span class="trait-bar"><i style="width: 95%"></i></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/ironside.webp"
+                  alt="Ironside"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>Ironside</h3>
+                  <span class="officer-role">Captain of Footmen</span>
+                  <p class="officer-quote">"Shields up. Nobody climbs this hill."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Holds ground as no other: slow to attack, slower still to give way. Anchors bridges and shields ranged volleys behind a wall of iron.
+                </p>
+                <div class="traits">
+                  <div>Boldness<span class="trait-bar"><i style="width: 25%"></i></span></div>
+                  <div>Steadiness<span class="trait-bar"><i style="width: 95%"></i></span></div>
+                  <div>Initiative<span class="trait-bar"><i style="width: 40%"></i></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/daredevil.webp"
+                  alt="Daredevil"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>Daredevil</h3>
+                  <span class="officer-role">Captain of Riders</span>
+                  <p class="officer-quote">"Point me at them! Horses are saddled."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Strikes first, flanks across distant fords to break a defender's terrain bonus, and pursues routed columns further than a cautious general might wish.
+                </p>
+                <div class="traits">
+                  <div>Boldness<span class="trait-bar"><i style="width: 95%"></i></span></div>
+                  <div>Steadiness<span class="trait-bar"><i style="width: 35%"></i></span></div>
+                  <div>Initiative<span class="trait-bar"><i style="width: 70%"></i></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/hawkeye.webp"
+                  alt="Hawkeye"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>Hawkeye</h3>
+                  <span class="officer-role">Captain of Archers</span>
+                  <p class="officer-quote">"On the hill. Every volley lands from up here."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Picks high ground on sight and turns volleys onto priority targets without waiting to be micromanaged, objecting quickly to hopeless bridge stands.
+                </p>
+                <div class="traits">
+                  <div>Boldness<span class="trait-bar"><i style="width: 60%"></i></span></div>
+                  <div>Steadiness<span class="trait-bar"><i style="width: 50%"></i></span></div>
+                  <div>Initiative<span class="trait-bar"><i style="width: 90%"></i></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/shadow.webp"
+                  alt="Shadow"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>Shadow</h3>
+                  <span class="officer-role">Scout &amp; Raider</span>
+                  <p class="officer-quote">"Quietly, then. Gone already."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Slips unseen past marching armies—detected only by enemy scouts or watchtowers—to read vault stocks, raid unguarded cities, and watch river crossings.
+                </p>
+                <div class="traits">
+                  <div>Boldness<span class="trait-bar"><i style="width: 20%"></i></span></div>
+                  <div>Steadiness<span class="trait-bar"><i style="width: 50%"></i></span></div>
+                  <div>Initiative<span class="trait-bar"><i style="width: 80%"></i></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-top">
+                <img
+                  class="officer-avatar"
+                  src="assets/portraits/provost.webp"
+                  alt="Provost"
+                  loading="lazy"
+                />
+                <div class="officer-meta">
+                  <h3>Provost</h3>
+                  <span class="officer-role">Camp Steward</span>
+                  <p class="officer-quote">"The ledger's open. Every coin counted."</p>
+                </div>
+              </div>
+              <div class="officer-body">
+                <p>
+                  Balances six regional resources across your supply network, safeguarding reserves for walls and siege workshops while farms replenish exhausted lands.
+                </p>
+                <div class="traits">
+                  <div>Boldness<span class="trait-bar"><i style="width: 20%"></i></span></div>
+                  <div>Steadiness<span class="trait-bar"><i style="width: 80%"></i></span></div>
+                  <div>Initiative<span class="trait-bar"><i style="width: 30%"></i></span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- First-Person Battlefield: UZDoom -->
+      <section class="section" id="battlefield">
+        <div class="container">
+          <div class="doom-layout">
+            <figure class="doom-visual" id="doom-zoom" title="Click to inspect full resolution">
+              <img
+                src="assets/shots/field-doom.webp"
+                alt="First-person battle at Lyme Bridge running live on UZDoom inside The War Room"
+                width="1920"
+                height="1200"
+                loading="lazy"
+              />
+              <figcaption>
+                Live first-person clash at Lyme Bridge: your archers and footmen hold the wooden crossing while the sidebar tracks regiment strength and tactical orders.
+              </figcaption>
+            </figure>
+
+            <div>
+              <span class="eyebrow">The Joker Card · UZDoom in WebAssembly</span>
+              <h2 style="font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.45rem); color: var(--gold-bright); margin: 0.25rem 0 0.85rem; line-height: 1.18;">
+                Leave the map. Fight the battle in person.
+              </h2>
+              <p style="color: var(--muted); margin: 0;">
+                Whenever your commander's force clashes at a bridge, hill, or walled town, you can drop directly onto the field as one soldier among your army—inside a WebAssembly port of UZDoom built right into the page.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <strong>Generated on the spot:</strong> In tenths of a second, the game compiles a custom WAD from that land's geography, bridges, tents, and exact unit hit points.
+                </li>
+                <li>
+                  <strong>One source of truth:</strong> While you fight inside, the engine decides the battle casualty by casualty and reports back to the war every second. Skill with blade and bow can swing an outnumbered stand.
+                </li>
+                <li>
+                  <strong>Real command risk:</strong> While you are on the field, you cannot peek at the campaign map or issue distant orders—until the fight ends, you withdraw, or your commander falls.
+                </li>
+                <li>
+                  <strong>Tactical shouts mid-melee:</strong> Issue <em>Protect</em>, <em>Focus Fire</em>, <em>Follow</em>, and <em>Fall Back</em> orders to friendly regiments right beside you.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Living World, Supply Lines & History Re-Enacted -->
+      <section class="section section-alt" id="world">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Geography · Logistics · History</span>
+            <h2>Supply lines that matter, and history re-enacted</h2>
+            <p>
+              No two marches play alike. Terrain alters sight, speed, and combat multipliers; pincer attacks from two roads strip a defender's ground advantage; and cities cut off from your capital keep only what sits in their own vaults.
+            </p>
+          </div>
+
+          <div class="world-columns">
+            <article class="card">
+              <div class="card-kicker">
+                <span>Seven Arms</span>
+                <span>Veteran Ranks</span>
+              </div>
+              <h3>Counters, Screens &amp; Engines</h3>
+              <p>
+                Spearmen break cavalry charges, riders trample archers and footmen in the open, footmen anchor screens, hidden scouts raid vaults, and trebuchets shatter walls and towers from afar—earning five veteran ranks and passive skills.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">
+                <span>Six Resources</span>
+                <span>Living Logistics</span>
+              </div>
+              <h3>Capitals &amp; Cut-Off Cities</h3>
+              <p>
+                Regional food (grain, herds, game, orchards, fish), gold, wood, stone, iron, and horses share across cities connected to your capital each minute. Sever an enemy road and watch their frontier fortress starve.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">
+                <span>Opponents</span>
+                <span>Fair by Measure</span>
+              </div>
+              <h3>Forecasting AI &amp; Multiplayer</h3>
+              <p>
+                Face a scripted captain that simulates battle forecasts under the exact same fog of war you see, invite a friend, watch automated doctrines duel, or scrub deterministic match recordings.
+              </p>
+            </article>
+          </div>
+
+          <div class="history-banner">
+            <div>
+              <span class="eyebrow">Scenarios &amp; Faction Skins</span>
+              <h3>From balanced procedural wars to Vienna, 1683</h3>
+              <p>
+                Generate symmetric mirror maps or League-balanced asymmetric scenarios—<em>Invasion</em>, <em>Siege</em>, and <em>High Ground</em>—from a single recipe seed, or re-enact history by renaming and skinning armies over the exact same deterministic ruleset.
+              </p>
+              <p style="margin-bottom: 0;">
+                In historical scenarios and custom JSON faction skins, footmen march as Janissaries, riders charge as Winged Hussars, and history's own commanders take the field with their portraits, biographies, voices, and temperaments.
+              </p>
+            </div>
+
+            <div class="history-faces">
+              <div class="history-face">
+                <img src="assets/portraits/ibrahim.webp" alt="Ibrahim Pasha" loading="lazy" />
+                <strong>Ibrahim Pasha</strong>
+                <span>Ottoman Vanguard</span>
+              </div>
+              <div class="history-face">
+                <img src="assets/portraits/hetman.webp" alt="Grand Hetman" loading="lazy" />
+                <strong>Grand Hetman</strong>
+                <span>Winged Hussars</span>
+              </div>
+              <div class="history-face">
+                <img src="assets/portraits/duke-charles.webp" alt="Duke of Lorraine" loading="lazy" />
+                <strong>Duke Charles</strong>
+                <span>Relief Army</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="maps-strip">
+            <div class="map-tile">
+              <img src="assets/maps/shore.webp" alt="The Shore painted map" loading="lazy" />
+              <div>
+                <strong>The Shore</strong>
+                <span>Seventeen asymmetric coastal regions, sea cliffs, mountain passes, and river bridges.</span>
+              </div>
+            </div>
+            <div class="map-tile">
+              <img src="assets/maps/mere.webp" alt="The Mere painted map" loading="lazy" />
+              <div>
+                <strong>The Mere</strong>
+                <span>Curved roads and contested stone bridges encircling a central inland lake.</span>
+              </div>
+            </div>
+            <div class="map-tile">
+              <img src="assets/maps/crossing.webp" alt="The Crossing painted map" loading="lazy" />
+              <div>
+                <strong>The Crossing</strong>
+                <span>High crags and twin river bridges framing a central hill plateau.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <img class="footer-crest" src="assets/favicon.svg" alt="" />
+        <p class="footer-title">The War Room</p>
+        <p class="footer-sub">
+          Real-time strategy commanded by voice, doctrine, AI officers, and in first person. Currently in active development.
+        </p>
+        <div class="footer-badges">
+          <span class="badge badge-soon">Coming Soon</span>
+          <!-- Ready to become an <a> link once Vili's site launches -->
+          <span class="badge badge-vili">A Vili App</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+      <div class="lightbox-inner">
+        <img id="lightbox-img" src="assets/shots/campaign-shore.webp" alt="" />
+        <div class="lightbox-bar">
+          <span>
+            <strong id="lightbox-title"></strong>
+            <span id="lightbox-caption"></span>
+          </span>
+          <button class="icon-btn" type="button" id="lightbox-close">Close (Esc)</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
